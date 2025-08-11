@@ -51,12 +51,12 @@ button {
     font-weight: bold;
 }
 
-.operator,
+.function,
 .enter {
     background: #f29213;
 }
 
-.operator:active,
+.function:active,
 .enter:active {
     background: #e38914;
 }
