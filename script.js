@@ -29,6 +29,7 @@ numpad.forEach((btn) => {
     btn.addEventListener("click", () => {
         prevResult = null;
         if (expressionToStr().length <= 6) {
+            // only one decimal per term
             if (!(btn.id === "decimal" && expression[expression.length - 1].includes("."))) {
                 expression[expression.length - 1] += btn.textContent;
                 screen.textContent = expressionToStr();
@@ -44,6 +45,7 @@ operator.forEach((btn) => {
         if (expression.length == 3) {
             enter.click();
         }
+        // if enter was just clicked, use prev answer
         if (prevResult) {
             expression[0] = prevResult;
             prevResult = null;
@@ -71,6 +73,7 @@ del.addEventListener("click", () => {
 });
 
 negate.addEventListener("click", () => {
+    // if enter was just clicked, use prev answer
     if (prevResult) {
         expression[0] = prevResult;
         prevResult = null;
