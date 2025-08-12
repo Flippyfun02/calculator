@@ -70,11 +70,11 @@ negate.addEventListener("click", () => {
         expression[0] = prevResult;
         prevResult = null;
     }
-    if (expression[expression.length - 1] != "") {
-        expression[expression.length - 1] = "-" + expression[expression.length - 1];
+    if (expression[expression.length - 1][0] === "-") {
+        expression[expression.length - 1] = expression[expression.length - 1].substring(1, expression[expression.length - 1].length);
     }
-    else if (expression[expression.length - 1][0] === "-") {
-        expression[expression.length - 1] = expression[expression.length - 1].substring(1, expression.length - 1);
+    else if (expression[expression.length - 1] != "") {
+        expression[expression.length - 1] = "-" + expression[expression.length - 1];
     }
     screen.textContent = expressionToStr();
 });
@@ -83,7 +83,7 @@ const enter = document.getElementById("enter");
 enter.addEventListener("click", () => {
     let expressionStr = expressionToStr().replaceAll("÷", "/").replaceAll("×", "*");
     try {
-        prevResult = eval(expressionStr);
+        prevResult = eval(expressionStr).toString();
         expression = [""];
         screen.textContent = prevResult;
     } catch (error) {
