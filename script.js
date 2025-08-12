@@ -1,6 +1,10 @@
 const numpad = document.querySelectorAll(".number");
 const operator = document.querySelectorAll(".operator");
 const screen = document.querySelector(".screen");
+const clear = document.getElementById("clear");
+const del = document.getElementById("delete");
+const negate = document.getElementById("negate");
+const enter = document.getElementById("enter");
 const OPERATIONS = ["+", "-", "/", "x"];
 
 let expression = [""];
@@ -36,6 +40,10 @@ numpad.forEach((btn) => {
 
 operator.forEach((btn) => {
     btn.addEventListener("click", () => {
+        // only one operation at a time
+        if (expression.length == 3) {
+            enter.click();
+        }
         if (prevResult) {
             expression[0] = prevResult;
             prevResult = null;
@@ -49,13 +57,11 @@ operator.forEach((btn) => {
     })
 })
 
-const clear = document.getElementById("clear");
 clear.addEventListener("click", () => {
     screen.textContent = "";
     expression = [""];
 });
 
-const del = document.getElementById("delete");
 del.addEventListener("click", () => {
     if (expression[expression.length - 1] != "") {
         expression[expression.length - 1] = expression[expression.length - 1].substring(
@@ -64,7 +70,6 @@ del.addEventListener("click", () => {
     screen.textContent = screen.textContent.substring(0, screen.textContent.length - 1);
 });
 
-const negate = document.getElementById("negate");
 negate.addEventListener("click", () => {
     if (prevResult) {
         expression[0] = prevResult;
@@ -79,7 +84,6 @@ negate.addEventListener("click", () => {
     screen.textContent = expressionToStr();
 });
 
-const enter = document.getElementById("enter");
 enter.addEventListener("click", () => {
     let expressionStr = expressionToStr().replaceAll("÷", "/").replaceAll("×", "*");
     try {
