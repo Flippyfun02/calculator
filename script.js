@@ -91,6 +91,12 @@ enter.addEventListener("click", () => {
     let expressionStr = expressionToStr().replaceAll("÷", "/").replaceAll("×", "*");
     try {
         prevResult = eval(expressionStr).toString();
+        if (!isFinite(prevResult)) {
+            throw error;
+        }
+        if (prevResult.length >= 7) {
+            prevResult = Number(prevResult).toPrecision(6).toString();
+        }
         expression = [""];
         screen.textContent = prevResult;
     } catch (error) {
