@@ -20,8 +20,9 @@ button {
     justify-content: center;
     gap: 10px;
     background: #89a5b0;
-    width: 300px;
-    height: 450px;
+    min-width: 300px;
+    max-width: 300px;
+    min-height: 450px;
 }
 
 .screen {
