@@ -4,6 +4,7 @@ const screen = document.querySelector(".screen");
 const OPERATIONS = ["+", "-", "/", "x"];
 
 let expression = [""];
+let prevResult = null;
 
 function writeOperation(content) {
     if (expressionToStr().length <= 6) {
@@ -17,11 +18,12 @@ function writeOperation(content) {
 }
 
 function expressionToStr() {
-    return expression.toString().replaceAll(",", "").replaceAll("/", "÷").replaceAll("x", "×");
+    return expression.toString().replaceAll(",", "").replaceAll("/", "÷").replaceAll("*", "×");
 }
 
 numpad.forEach((btn) => {
     btn.addEventListener("click", () => {
+        prevResult = null;
         if (expressionToStr().length <= 6) {
             if (!(btn.id === "decimal" && expression[expression.length - 1].includes("."))) {
                 expression[expression.length - 1] += btn.textContent;
@@ -34,11 +36,15 @@ numpad.forEach((btn) => {
 
 operator.forEach((btn) => {
     btn.addEventListener("click", () => {
+        if (prevResult) {
+            expression[0] = prevResult;
+            prevResult = null;
+        }
         switch (btn.id) {
             case "add": writeOperation("+"); break;
             case "subtract": writeOperation("-"); break;
             case "divide": writeOperation("/"); break;
-            case "multiply": writeOperation("×"); break;
+            case "multiply": writeOperation("*"); break;
         }
     })
 })
@@ -60,6 +66,10 @@ del.addEventListener("click", () => {
 
 const negate = document.getElementById("negate");
 negate.addEventListener("click", () => {
+    if (prevResult) {
+        expression[0] = prevResult;
+        prevResult = null;
+    }
     if (expression[expression.length - 1] != "") {
         expression[expression.length - 1] = "-" + expression[expression.length - 1];
     }
@@ -67,4 +77,17 @@ negate.addEventListener("click", () => {
         expression[expression.length - 1] = expression[expression.length - 1].substring(1, expression.length - 1);
     }
     screen.textContent = expressionToStr();
+});
+
+const enter = document.getElementById("enter");
+enter.addEventListener("click", () => {
+    let expressionStr = expressionToStr().replaceAll("÷", "/").replaceAll("×", "*");
+    try {
+        prevResult = eval(expressionStr);
+        expression = [""];
+        screen.textContent = prevResult;
+    } catch (error) {
+        screen.textContent = "Error!";
+        expression = [""];
+    } 
 });
